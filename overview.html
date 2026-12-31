@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WPTM Engine Overview | WealthPro Lab</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .ov-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .ov-hero {
+      text-align: center;
+      margin: 12px 0 32px;
+    }
+    .ov-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #00C896;
+      background: rgba(0, 200, 150, 0.12);
+      border: 1px solid rgba(0, 200, 150, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .ov-hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .ov-hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      opacity: 0.82;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .ov-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin: 20px 0 28px;
+    }
+    .ov-tile {
+      background: #131822;
+      border: 1px solid #232A38;
+      border-radius: 12px;
+      padding: 22px 20px;
+    }
+    .ov-tile h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #F4F7FA;
+    }
+    .ov-tile p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #9BA6B8;
+    }
+    .ov-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #38BDF8;
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ov-section-title {
+      font-size: 20px;
+      margin: 28px 0 12px;
+      border-left: 3px solid #00C896;
+      padding-left: 12px;
+    }
+    .ov-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .ov-list li {
+      padding: 7px 0;
+      border-bottom: 1px solid #232A38;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .ov-list li:last-child {
+      border-bottom: 0;
+    }
+    .ov-list strong {
+      color: #F4F7FA;
+    }
+    .ov-cta-box {
+      background: #131822;
+      border: 1px solid #00C896;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      margin: 30px 0 24px;
+    }
+    .ov-cta-box h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+    .ov-cta-box p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #9BA6B8;
+    }
+    .ov-btn {
+      display: inline-block;
+      background: #00C896;
+      color: #0B0E14 !important;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      padding: 12px 26px;
+      border-radius: 10px;
+      transition: opacity 0.2s;
+    }
+    .ov-btn:hover { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="ov-wrap">
+      <div class="ov-hero">
+        <span class="ov-badge">TRADINGVIEW ANALYTICAL SOFTWARE</span>
+        <h1>WealthPro TradeMaster (WPTM) Engine</h1>
+        <p>
+          A modular, market-agnostic Pine Script v6 charting engine built to standardize technical analysis, position sizing, and backtesting workflows directly on TradingView charts.
+        </p>
+      </div>
+
+      <!-- What We Provide -->
+      <h2 class="ov-section-title">What We Provide</h2>
+      <div class="ov-grid">
+        <div class="ov-tile">
+          <span class="ov-tag">Core Software</span>
+          <h3>WPTM Engine (Core &amp; Pro v1.2)</h3>
+          <p>Invite-only TradingView charting indicators that plot trend regimes, structured entry/exit levels, volatility bands, and live risk-reward HUDs directly on standard OHLC price charts.</p>
+        </div>
+        <div class="ov-tile">
+          <span class="ov-tag">Modular Plugins</span>
+          <h3>4-Channel Setup Plugins (P01–P04)</h3>
+          <p>Separate, toggleable logic modules for bullish continuation, bearish continuation, bullish reversal, and bearish reversal workflows—keeping charts uncluttered and easy to test.</p>
+        </div>
+        <div class="ov-tile">
+          <span class="ov-tag">Documentation</span>
+          <h3>Workflow Playbooks &amp; Utilities</h3>
+          <p>Self-paced PDF guides covering backtesting methodology, risk-rule configuration, and optional alert/webhook JSON formatting tools for users running their own setups.</p>
+        </div>
+      </div>
+
+      <!-- High-Impact Benefits -->
+      <h2 class="ov-section-title">Why Users Choose WPTM</h2>
+      <div class="card">
+        <ul class="ov-list">
+          <li><strong>No More Hardcoded Risk:</strong> Replace static point-based stop-losses with dynamic, chart-adapted risk and target calculations tailored to current market volatility.</li>
+          <li><strong>Disciplined, Repeatable Framework:</strong> Standardize how you read charts and validate setups using built-in visual HUDs and structured checklists instead of ad-hoc chart drawing.</li>
+          <li><strong>Market-Agnostic Design:</strong> Works on standard OHLC price data across equities, indices, commodities, and global benchmarks supported on TradingView—you decide what to analyze.</li>
+          <li><strong>Built for Backtesting First:</strong> Separates execution-engine visuals from strategy plugin logic so users can cleanly test rules in TradingView Strategy Tester and Bar Replay before trusting a setup.</li>
+          <li><strong>Transparent Manual Billing:</strong> Fixed monthly or annual access passes with no hidden auto-debits, delivered directly to your TradingView username within 2–6 hours.</li>
+        </ul>
+      </div>
+
+      <!-- Common Use Cases -->
+      <h2 class="ov-section-title">Primary Use Cases</h2>
+      <div class="ov-grid">
+        <div class="ov-tile">
+          <span class="ov-tag">Use Case 01</span>
+          <h3>Chart Analysis &amp; Learning</h3>
+          <p>New and developing traders studying how trend structure, momentum filters, and volatility-adjusted risk-reward behave across different timeframes.</p>
+        </div>
+        <div class="ov-tile">
+          <span class="ov-tag">Use Case 02</span>
+          <h3>Strategy Backtesting</h3>
+          <p>Quant-minded individuals evaluating historical setup behavior in TradingView Bar Replay and Strategy Tester using modular P01–P04 plugin rules.</p>
+        </div>
+        <div class="ov-tile">
+          <span class="ov-tag">Use Case 03</span>
+          <h3>Alert &amp; Workflow Formatting</h3>
+          <p>Experienced TradingView users organizing multi-target rules, circuit-breaker limits, and clean JSON alert payloads for their personal desk workflows.</p>
+        </div>
+      </div>
+
+      <!-- Software Scope & Compliance Note -->
+      <div class="card">
+        <div class="callout">
+          <strong>Strict Software-Only Scope:</strong> WealthPro Lab builds and licenses technical charting indicators and self-paced software documentation for TradingView. We do <strong>not</strong> provide SEBI-registered investment advisory, stock tips, buy/sell recommendations, portfolio management (PMS), brokerage execution, or guaranteed-return services. Users retain full responsibility for their own trading decisions.
+        </div>
+        <p style="font-size: 13px; opacity: 0.78; margin: 0;">
+          Access requires an active TradingView account (free or paid). Payments are collected securely via Razorpay strictly for digital software license access.
+        </p>
+      </div>
+
+      <!-- CTA -->
+      <div class="ov-cta-box">
+        <h2>Ready to explore the WPTM Suite?</h2>
+        <p>Compare Starter, Pro, and Desk Suite tiers with Monthly or Annual (2 Months Free) access.</p>
+        <a href="pricing.html" class="ov-btn">View Plans &amp; Pricing &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+<div id="site-footer"></div>
+<script src="layout.js"></script>
+
+</body>
+</html>

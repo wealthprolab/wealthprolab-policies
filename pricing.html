@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plans & Pricing | WealthPro Lab</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Scoped Pricing Hub Styles (Obsidian Slate & Quant Emerald) */
+    .pricing-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .pricing-hero {
+      text-align: center;
+      margin: 10px 0 28px;
+    }
+    .pricing-hero h1 {
+      margin-bottom: 8px;
+    }
+    .pricing-hero p {
+      opacity: 0.8;
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+    /* Billing Toggle */
+    .toggle-bar {
+      display: inline-flex;
+      align-items: center;
+      background: #131822;
+      border: 1px solid #232A38;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .toggle-btn {
+      border: 0;
+      background: transparent;
+      color: #9BA6B8;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toggle-btn.active {
+      background: #00C896;
+      color: #0B0E14;
+    }
+    .save-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #00C896;
+      background: rgba(0, 200, 150, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .toggle-btn.active .save-pill {
+      background: rgba(11, 14, 20, 0.18);
+      color: #0B0E14;
+    }
+    /* 3-Tier Grid */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .tier-card {
+      background: #131822;
+      border: 1px solid #232A38;
+      border-radius: 14px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .tier-card.featured {
+      border-color: #00C896;
+      box-shadow: 0 12px 32px rgba(0, 200, 150, 0.08);
+    }
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: #00C896;
+      color: #0B0E14;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .tier-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #38BDF8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .tier-card.featured .tier-badge {
+      color: #00C896;
+    }
+    .tier-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .tier-desc {
+      font-size: 13.5px;
+      opacity: 0.78;
+      margin: 0 0 18px;
+      min-height: 40px;
+    }
+    .tier-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .tier-price span {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+    .tier-subprice {
+      font-size: 12px;
+      color: #00C896;
+      min-height: 18px;
+      margin: 4px 0 18px;
+    }
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      font-size: 13.5px;
+      flex-grow: 1;
+    }
+    .tier-features li {
+      padding: 5px 0;
+      line-height: 1.45;
+    }
+    .tier-features li::before {
+      content: "✓";
+      color: #00C896;
+      font-weight: 700;
+      margin-right: 9px;
+    }
+    .tier-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      box-sizing: border-box;
+      border: 1px solid #00C896;
+      color: #00C896;
+      background: transparent;
+      transition: all 0.2s;
+    }
+    .tier-cta:hover {
+      background: rgba(0, 200, 150, 0.12);
+    }
+    .tier-card.featured .tier-cta {
+      background: #00C896;
+      color: #0B0E14;
+    }
+    .tier-card.featured .tier-cta:hover {
+      opacity: 0.92;
+    }
+    /* Comparison Table */
+    .compare-box {
+      background: #131822;
+      border: 1px solid #232A38;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+    }
+    .compare-box h2 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #232A38;
+      text-align: center;
+    }
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      text-align: left;
+    }
+    .compare-table th {
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.8;
+    }
+    .chk { color: #00C896; font-weight: 700; }
+    .dash { opacity: 0.35; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <div class="pricing-wrap">
+      <div class="pricing-hero">
+        <h1>WPTM Suite — Plans &amp; Access</h1>
+        <p>Invite-only TradingView analytical indicators, backtesting engines, and structured workflow playbooks. Manual renewal—no hidden auto-debits.</p>
+
+        <div class="toggle-bar" role="group" aria-label="Billing Cycle">
+          <button type="button" class="toggle-btn active" id="btnMonthly" onclick="setCycle('monthly')">Monthly</button>
+          <button type="button" class="toggle-btn" id="btnAnnual" onclick="setCycle('annual')">
+            Annual <span class="save-pill">2 Months Free</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Tier Cards -->
+      <div class="tier-grid">
+        <!-- Starter -->
+        <div class="tier-card">
+          <span class="tier-badge">Backtest &amp; Manual</span>
+          <h2 class="tier-title">WPTM Starter</h2>
+          <p class="tier-desc">Clean core execution planning and continuation setups for manual traders.</p>
+          <div class="tier-price" id="price-starter">₹1,499<span>/mo</span></div>
+          <div class="tier-subprice" id="sub-starter">30 days access &bull; Manual renewal</div>
+          <ul class="tier-features">
+            <li>WPTM Engine Core v1.2 (invite-only)</li>
+            <li>P01 (Bullish Cont.) &amp; P02 (Bearish Cont.)</li>
+            <li>Playbook 01 PDF workflow guide</li>
+            <li>Backtest-ready visual HUD</li>
+          </ul>
+          <a id="cta-starter" class="tier-cta" href="YOUR_RAZORPAY_STARTER_MONTHLY_LINK" target="_blank" rel="noopener noreferrer">
+            Get Starter — ₹1,499
+          </a>
+        </div>
+
+        <!-- Pro (Featured) -->
+        <div class="tier-card featured">
+          <span class="popular-tag">MOST POPULAR</span>
+          <span class="tier-badge">Automated F&amp;O</span>
+          <h2 class="tier-title">WPTM Pro</h2>
+          <p class="tier-desc">Full 4-setup engine with multi-target exits and webhook automation.</p>
+          <div class="tier-price" id="price-pro">₹2,499<span>/mo</span></div>
+          <div class="tier-subprice" id="sub-pro">30 days access &bull; Manual renewal</div>
+          <ul class="tier-features">
+            <li>WPTM Engine Pro v1.2 (invite-only)</li>
+            <li>All 4 plugins: P01, P02, P03 &amp; P04</li>
+            <li>Multi-target exits &amp; circuit breakers</li>
+            <li>Alert &amp; webhook payload builder</li>
+            <li>Playbooks 01–02 PDF guides</li>
+          </ul>
+          <a id="cta-pro" class="tier-cta" href="YOUR_RAZORPAY_PRO_MONTHLY_LINK" target="_blank" rel="noopener noreferrer">
+            Get Pro — ₹2,499
+          </a>
+        </div>
+
+        <!-- Desk Suite -->
+        <div class="tier-card">
+          <span class="tier-badge">Full Ecosystem</span>
+          <h2 class="tier-title">WPTM Desk Suite</h2>
+          <p class="tier-desc">Complete toolkit including webhook tester utility and automation playbooks.</p>
+          <div class="tier-price" id="price-desk">₹4,999<span>/mo</span></div>
+          <div class="tier-subprice" id="sub-desk">30 days access &bull; Manual renewal</div>
+          <ul class="tier-features">
+            <li>Everything in WPTM Pro</li>
+            <li>U01 Webhook Tester utility script</li>
+            <li>Playbooks 01–03 (incl. Dhan automation)</li>
+            <li>Priority email setup support</li>
+          </ul>
+          <a id="cta-desk" class="tier-cta" href="YOUR_RAZORPAY_DESK_MONTHLY_LINK" target="_blank" rel="noopener noreferrer">
+            Get Desk Suite — ₹4,999
+          </a>
+        </div>
+      </div>
+
+      <!-- Feature Comparison Table -->
+      <div class="compare-box">
+        <h2>Compare Tiers</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature / Deliverable</th>
+              <th>Starter</th>
+              <th>Pro</th>
+              <th>Desk Suite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WPTM Engine Core v1.2</td>
+              <td class="chk">✓</td>
+              <td class="chk">✓</td>
+              <td class="chk">✓</td>
+            </tr>
+            <tr>
+              <td>WPTM Engine Pro v1.2</td>
+              <td class="dash">—</td>
+              <td class="chk">✓</td>
+              <td class="chk">✓</td>
+            </tr>
+            <tr>
+              <td>P01 &amp; P02 Plugins (Continuation)</td>
+              <td class="chk">✓</td>
+              <td class="chk">✓</td>
+              <td class="chk">✓</td>
+            </tr>
+            <tr>
+              <td>P03 &amp; P04 Plugins (Reversal)</td>
+              <td class="dash">—</td>
+              <td class="chk">✓</td>
+              <td class="chk">✓</td>
+            </tr>
+            <tr>
+              <td>Multi-Target Exits &amp; Webhook Builder</td>
+              <td class="dash">—</td>
+              <td class="chk">✓</td>
+              <td class="chk">✓</td>
+            </tr>
+            <tr>
+              <td>U01 Webhook Tester Utility</td>
+              <td class="dash">—</td>
+              <td class="dash">—</td>
+              <td class="chk">✓</td>
+            </tr>
+            <tr>
+              <td>Workflow Playbooks (PDF)</td>
+              <td>Playbook 01</td>
+              <td>Playbooks 01–02</td>
+              <td>Playbooks 01–03</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Access & Compliance Notice -->
+      <div class="card">
+        <div class="callout">
+          <strong>Access &amp; Onboarding:</strong> Invite-only TradingView access is granted to your exact case-sensitive <strong>TradingView username</strong> within <strong>2–6 hours</strong> after payment confirmation. Please enter your username accurately on the Razorpay checkout screen.
+        </div>
+        <p style="font-size: 12.5px; opacity: 0.78; margin-bottom: 0;">
+          Secured by Razorpay (UPI, Cards &amp; Netbanking). By purchasing, you agree to our <a href="terms.html">Terms &amp; Disclaimer</a> and <a href="refund.html">Refund Policy</a>. WealthPro Lab provides analytical charting software indicators, backtesting frameworks, and educational workflow documentation only—we do not provide SEBI-registered investment advisory, stock tips, PMS, or guaranteed-return services.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="layout.js"></script>
+
+  <script>
+    const catalog = {
+      monthly: {
+        starter: { price: "₹1,499", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Starter — ₹1,499", url: "YOUR_RAZORPAY_STARTER_MONTHLY_LINK" },
+        pro:     { price: "₹2,499", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Pro — ₹2,499", url: "YOUR_RAZORPAY_PRO_MONTHLY_LINK" },
+        desk:    { price: "₹4,999", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Desk Suite — ₹4,999", url: "YOUR_RAZORPAY_DESK_MONTHLY_LINK" }
+      },
+      annual: {
+        starter: { price: "₹14,990", unit: "/yr", sub: "Save ₹2,998 (2 months free)", cta: "Get Starter Annual — ₹14,990", url: "YOUR_RAZORPAY_STARTER_ANNUAL_LINK" },
+        pro:     { price: "₹24,990", unit: "/yr", sub: "Save ₹4,998 (2 months free)", cta: "Get Pro Annual — ₹24,990", url: "YOUR_RAZORPAY_PRO_ANNUAL_LINK" },
+        desk:    { price: "₹49,990", unit: "/yr", sub: "Save ₹9,998 (2 months free)", cta: "Get Desk Annual — ₹49,990", url: "YOUR_RAZORPAY_DESK_ANNUAL_LINK" }
+      }
+    };
+
+    function setCycle(cycle) {
+      document.getElementById("btnMonthly").classList.toggle("active", cycle === "monthly");
+      document.getElementById("btnAnnual").classList.toggle("active", cycle === "annual");
+
+      ["starter", "pro", "desk"].forEach(tier => {
+        const item = catalog[cycle][tier];
+        document.getElementById(`price-${tier}`).innerHTML = `${item.price}<span>${item.unit}</span>`;
+        document.getElementById(`sub-${tier}`).textContent = item.sub;
+        const btn = document.getElementById(`cta-${tier}`);
+        btn.textContent = item.cta;
+        btn.href = item.url;
+      });
+    }
+  </script>
+</body>
+</html>
