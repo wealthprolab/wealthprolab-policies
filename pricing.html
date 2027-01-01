@@ -368,17 +368,18 @@
 
   <script>
     const catalog = {
-      monthly: {
-        starter: { price: "₹1,499", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Starter — ₹1,499", url: "YOUR_RAZORPAY_STARTER_MONTHLY_LINK" },
-        pro:     { price: "₹2,499", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Pro — ₹2,499", url: "YOUR_RAZORPAY_PRO_MONTHLY_LINK" },
-        desk:    { price: "₹4,999", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Desk Suite — ₹4,999", url: "YOUR_RAZORPAY_DESK_MONTHLY_LINK" }
-      },
-      annual: {
-        starter: { price: "₹14,990", unit: "/yr", sub: "Save ₹2,998 (2 months free)", cta: "Get Starter Annual — ₹14,990", url: "YOUR_RAZORPAY_STARTER_ANNUAL_LINK" },
-        pro:     { price: "₹24,990", unit: "/yr", sub: "Save ₹4,998 (2 months free)", cta: "Get Pro Annual — ₹24,990", url: "YOUR_RAZORPAY_PRO_ANNUAL_LINK" },
-        desk:    { price: "₹49,990", unit: "/yr", sub: "Save ₹9,998 (2 months free)", cta: "Get Desk Annual — ₹49,990", url: "YOUR_RAZORPAY_DESK_ANNUAL_LINK" }
-      }
-    };
+  monthly: {
+    starter: { price: "₹1,499", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Starter — ₹1,499", url: "https://rzp.io/rzp/a1ppMiSa" },
+    pro:     { price: "₹2,499", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Pro — ₹2,499", url: "https://rzp.io/rzp/d3vTrKp" },
+    desk:    { price: "₹4,999", unit: "/mo", sub: "30 days access • Manual renewal", cta: "Get Desk Suite — ₹4,999", url: "https://rzp.io/rzp/slg2zSTn" }
+  },
+  annual: {
+    starter: { price: "₹14,990", unit: "/yr", sub: "Save ₹2,998 (2 months free)", cta: "Get Starter Annual — ₹14,990", url: "https://rzp.io/rzp/4hTm0q8" },
+    pro:     { price: "₹24,990", unit: "/yr", sub: "Save ₹4,998 (2 months free)", cta: "Get Pro Annual — ₹24,990", url: "https://rzp.io/rzp/8HFTG56" },
+    desk:    { price: "₹49,990", unit: "/yr", sub: "Save ₹9,998 (2 months free)", cta: "Get Desk Annual — ₹49,990", url: "https://rzp.io/rzp/NTmBoHnw" }
+  }
+};
+
 
     function setCycle(cycle) {
       document.getElementById("btnMonthly").classList.toggle("active", cycle === "monthly");
